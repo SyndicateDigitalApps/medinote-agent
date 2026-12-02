@@ -5,7 +5,7 @@
 param(
     [Parameter(Mandatory=$true)][ValidateSet('status','read','sign')][string]$Command,
     [string]$SdkDir = 'C:\ProgramData\MediNoteAgent\eCardSDK',
-    [string]$UmHost = 'umceas.siui.ro',
+    [string]$UmHost = 'um-ceas.e-pias.ro',
     [int]$UmPort = 443,
     [string]$Cif = '',
     [string]$Cui = '',

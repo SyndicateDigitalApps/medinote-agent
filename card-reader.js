@@ -15,7 +15,9 @@ const SDK_DIR = process.env.MEDINOTE_ECARD_SDK_DIR || 'C:\\ProgramData\\MediNote
 const SDK_FILES = ['Ceas.eCard.SDK.dll', 'Novensys.eCard.SDK.dll'];
 const HELPER_SRC = path.join(__dirname, 'ecard-helper.ps1');
 const IS_PROD = process.env.MEDINOTE_AGENT_ENV !== 'test';
-const UM_HOST = IS_PROD ? 'umceas.siui.ro' : 'testumceas.siui.ro';
+// 03.12.2026: UM-CEAS de productie a trecut pe e-pias.ro, ca SIUI (umceas.siui.ro nu mai raspunde pe 443).
+// MEDINOTE_UM_HOST forteaza alta adresa, pentru depanare.
+const UM_HOST = process.env.MEDINOTE_UM_HOST || (IS_PROD ? 'um-ceas.e-pias.ro' : 'testumceas.siui.ro');
 
 // Campurile cerute: cardul de sanatate (A1 nr card, A3 versiune, B1 nume, B2 prenume,
 // B3 data nasterii, B4 CNP, C1 nr asigurat) + datele personale de pe cartea de identitate
